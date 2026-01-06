@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head.ejs') %>
+  <title><%= blog.title %></title>
+</head>
+<body>
+
+  <%- include('./partials/nav.ejs') %>
+
+  <!-- BLOG CONTENT -->
+  <div class="container mt-4">
+    <h1><%= blog.title %></h1>
+
+    <% if (blog.coverImageURL) { %>
+      <img 
+        src="/uploads/<%= blog.coverImageURL %>" 
+        class="img-fluid mb-3 rounded"
+        alt="Cover Image"
+      >
+    <% } %>
+
+    <div class="mb-3">
+      <%- blog.body %> <!-- Render raw HTML -->
+    </div>
+
+    <small class="text-muted d-block mb-3">
+      By <%= blog.createdBy?.fullName || "Anonymous" %> |
+      <%= new Date(blog.createdAt).toLocaleString() %>
+    </small>
+
+    <!-- AUTHOR INFO -->
+    <% if (blog.createdBy) { %>
+    <div class="d-flex align-items-center mb-4">
+      <img
+  src="<%= blog.createdBy.profileImageURL.includes('uploads/') ? '/' + blog.createdBy.profileImageURL : '/images/default.png' %>"
+  width="50"
+  height="50"
+  class="rounded-circle me-2"
+  alt="Profile Image"
+/>
+
+      <strong><%= blog.createdBy.fullName %></strong>
+    </div>
+    <% } %>
+
+    <!-- COMMENTS SECTION -->
+    <h3>Comments</h3>
+
+    <% if (user) { %>
+      <!-- Logged-in user can comment -->
+      <form action="/comment/<%= blog._id %>" method="POST" class="mb-3">
+        <input 
+          type="text" 
+          name="content" 
+          class="form-control mb-2" 
+          placeholder="Enter your comment" 
+          required
+        >
+        <button class="btn btn-primary btn-sm">Add Comment</button>
+      </form>
+    <% } else { %>
+      <p class="text-muted">
+        Please <a href="/signin">login</a> to comment
+      </p>
+    <% } %>
+
+    <!-- Render comments -->
+    <div class="mt-3">
+      <% if (comments && comments.length > 0) { %>
+        <% comments.forEach(c => { %>
+          <div class="d-flex align-items-start mb-2">
+           <img
+  src="<%= blog.createdBy.profileImageURL.includes('uploads/') ? '/' + blog.createdBy.profileImageURL : '/images/default.png' %>"
+  width="50"
+  height="50"
+  class="rounded-circle me-2"
+  alt="Profile Image"
+/>
+
+            <div>
+              <strong><%= c.createdBy?.fullName || "Anonymous" %></strong><br>
+              <small class="text-muted"><%= new Date(c.createdAt).toLocaleString() %></small>
+              <p class="mb-0"><%= c.content %></p>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <p>No comments yet</p>
+      <% } %>
+    </div>
+
+    <!-- Back button -->
+    <div class="mt-4">
+      <a href="/" class="btn btn-secondary btn-sm">Back</a>
+    </div>
+
+  </div>
+
+  <%- include('./partials/scripts.ejs') %>
+</body>
+</html>

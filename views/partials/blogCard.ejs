@@ -1,0 +1,23 @@
+<div class="col-md-4 mb-4">
+  <div class="card h-100">
+    <% if (blog.coverImageURL) { %>
+      <img src="/uploads/<%= blog.coverImageURL %>" class="card-img-top" alt="Cover Image" style="height:200px; object-fit:cover;">
+    <% } %>
+    <div class="card-body d-flex flex-column">
+      <h5 class="card-title"><%= blog.title %></h5>
+      <p class="card-text"><%= blog.body.length > 100 ? blog.body.substring(0, 100) + '...' : blog.body %></p>
+
+      <div class="mt-auto">
+        <small class="text-muted">
+          By <%= blog.createdBy?.fullName || "Anonymous" %><br>
+          <%= new Date(blog.createdAt).toLocaleString() %>
+        </small>
+
+        <!-- View Button -->
+        <div class="mt-2">
+          <a href="/blog/<%= blog._id %>" class="btn btn-primary btn-sm">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

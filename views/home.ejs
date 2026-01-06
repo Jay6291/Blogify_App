@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('./partials/head.ejs') %>
+  <title>Home Page</title>
+</head>
+<body>
+  <%- include('./partials/nav.ejs') %>
+
+  <div class="container mt-4">
+    <h1>All Blogs</h1>
+
+    <% if (!blogs || blogs.length === 0) { %>
+      <p>No blogs yet!</p>
+    <% } else { %>
+      <div class="row">
+        <% blogs.forEach((blog, index) => { %>
+          <%- include('./partials/blogCard.ejs', { blog: blog }) %>
+          <% if ((index + 1) % 3 === 0) { %>
+            </div><div class="row">
+          <% } %>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+
+  <%- include('./partials/scripts.ejs') %>
+</body>
+</html>
